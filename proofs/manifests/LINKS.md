@@ -51,3 +51,12 @@ Local CZE `main` is diverged from origin (`ahead 2, behind 9`). Those two local 
 ## Existing Google Drive project folder
 
 https://drive.google.com/drive/folders/1w6_3lPKPVLTlYRBtrNN2jiT8vIslAwR_ — existing home for important project files (already used). No new algo-backup upload was made on 2026-11-30.
+
+## Hex-key manifest branch (2026-11-30)
+
+Local `certified-zeta-evaluator` `main` is diverged from origin (`ahead 2, behind 9`), so this was pushed on a new branch rather than fast-forwarded to `main`. Those two local commits were not pushed.
+
+| Item | URL | One-line description |
+|---|---|---|
+| Branch `proofs-manifests-2026-11-30` | https://github.com/NathanAMeeks/certified-zeta-evaluator/tree/proofs-manifests-2026-11-30 | Hex-key manifests for windows 0–775093 under `proofs/manifests/`. |
+| Commit `53d0089` | https://github.com/NathanAMeeks/certified-zeta-evaluator/commit/53d0089ae797419365456642d6c0633598b5b8d5 | Add windows.tsv.xz, SUMMARY, LINKS, and the historical-failure table. Candidate, unrefereed. Does not prove RH. |
