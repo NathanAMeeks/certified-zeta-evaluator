@@ -1,0 +1,174 @@
+{
+  "releases": {
+    "r1": {
+      "tag": "candidate-db-w165467-20261107",
+      "url": "https://github.com/NathanAMeeks/certified-zeta-evaluator/releases/tag/candidate-db-w165467-20261107",
+      "asset": "proof-data.tar.part*",
+      "first": 0,
+      "last": 165467,
+      "desc": "Windows 0\u2013165467. Candidate, unrefereed. Not a proof of RH."
+    },
+    "r2": {
+      "tag": "candidate-db-w165468-437451-20261116",
+      "url": "https://github.com/NathanAMeeks/certified-zeta-evaluator/releases/tag/candidate-db-w165468-437451-20261116",
+      "asset": "proof-data.tar.part*",
+      "first": 165468,
+      "last": 437451,
+      "desc": "Windows 165468\u2013437451. Candidate, unrefereed. Not a proof of RH."
+    },
+    "r3": {
+      "tag": "candidate-db-w437452-695793-20261118",
+      "url": "https://github.com/NathanAMeeks/certified-zeta-evaluator/releases/tag/candidate-db-w437452-695793-20261118",
+      "asset": "proof-data.tar.part*",
+      "first": 437452,
+      "last": 695793,
+      "desc": "Windows 437452\u2013695793. Candidate, unrefereed. Not a proof of RH."
+    },
+    "r4": {
+      "tag": "candidate-db-w695794-775093-20261130",
+      "url": "https://github.com/NathanAMeeks/certified-zeta-evaluator/releases/tag/candidate-db-w695794-775093-20261130",
+      "asset": "proof-data.tar.part*",
+      "first": 695794,
+      "last": 775093,
+      "desc": "Windows 695794\u2013775093. Candidate, unrefereed. Not a proof of RH."
+    }
+  },
+  "stats": {
+    "r1": {
+      "windows": 165468,
+      "proven": 165468,
+      "net_zeros": 7283509475,
+      "N_start": 12362403019661,
+      "N_last": 12369686529136
+    },
+    "r2": {
+      "windows": 271984,
+      "proven": 271984,
+      "net_zeros": 11967197372,
+      "N_start": 12369686528964,
+      "N_last": 12381653726336
+    },
+    "r3": {
+      "windows": 258342,
+      "proven": 258342,
+      "net_zeros": 11367337813,
+      "N_start": 12381653726164,
+      "N_last": 12393021063977
+    },
+    "r4": {
+      "windows": 79300,
+      "proven": 79300,
+      "net_zeros": 3489363972,
+      "N_start": 12393021063806,
+      "N_last": 12396510427778
+    }
+  },
+  "hist_fail_idx": {
+    "36": [
+      {
+        "status": "UNPROVEN_budget",
+        "zeros": 132507,
+        "Na": 12362407783766,
+        "Nb": 12362407916273,
+        "ts": "2026-10-28T19:41:56-07:00"
+      }
+    ],
+    "226": [
+      {
+        "status": "UNPROVEN_budget",
+        "zeros": 44169,
+        "Na": 12362416143376,
+        "Nb": 12362416187545,
+        "ts": "2026-10-28T19:44:39-07:00"
+      }
+    ],
+    "308": [
+      {
+        "status": "UNPROVEN_budget",
+        "zeros": 44170,
+        "Na": 12362419751207,
+        "Nb": 12362419795377,
+        "ts": "2026-10-28T19:52:21-07:00"
+      }
+    ],
+    "519": [
+      {
+        "status": "UNPROVEN_budget",
+        "zeros": 44297,
+        "Na": 12362429034775,
+        "Nb": 12362429079072,
+        "ts": "2026-10-28T20:19:46-07:00"
+      }
+    ],
+    "8758": [
+      {
+        "status": "UNPROVEN_budget",
+        "zeros": 44171,
+        "Na": 12362791534078,
+        "Nb": 12362791578249,
+        "ts": "2026-10-29T15:49:58-07:00"
+      }
+    ],
+    "10202": [
+      {
+        "status": "UNPROVEN_budget",
+        "zeros": 44169,
+        "Na": 12362855067193,
+        "Nb": 12362855111362,
+        "ts": "2026-10-29T22:40:01-07:00"
+      }
+    ],
+    "38498": [
+      {
+        "status": "PROVEN_IND_GATE_FAILED",
+        "zeros": 44169,
+        "Na": 12364100036980,
+        "Nb": 12364100081149,
+        "ts": "2026-10-30T21:14:13-07:00"
+      }
+    ],
+    "87817": [
+      {
+        "status": "UNPROVEN_budget",
+        "zeros": 44172,
+        "Na": 12366269989217,
+        "Nb": 12366270033389,
+        "ts": "2026-11-01T15:52:49-07:00"
+      }
+    ],
+    "165468": [
+      {
+        "status": "UNPROVEN_budget",
+        "zeros": 44171,
+        "Na": 12369686528963,
+        "Nb": 12369686573134,
+        "ts": "2026-11-02T22:38:50-07:00"
+      }
+    ],
+    "332152": [
+      {
+        "status": "PROVEN_IND_GATE_FAILED",
+        "zeros": 44171,
+        "Na": 12377020515266,
+        "Nb": 12377020559437,
+        "ts": "2026-11-09T14:19:24-07:00"
+      }
+    ],
+    "537194": [
+      {
+        "status": "UNPROVEN_budget",
+        "zeros": 44173,
+        "Na": 12386042441731,
+        "Nb": 12386042485904,
+        "ts": "2026-11-17T03:28:17-07:00"
+      },
+      {
+        "status": "UNPROVEN_budget",
+        "zeros": 44173,
+        "Na": 12386042441731,
+        "Nb": 12386042485904,
+        "ts": "2026-11-17T10:38:12-07:00"
+      }
+    ]
+  }
+}
