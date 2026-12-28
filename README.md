@@ -9,6 +9,7 @@ Internal numerical Audit reports are included for transparency; they are **not e
 - `proof-runtime/gates.py`, `spotcheck/indgates.py`, `grs-src/`, G-Turing-P and Platt wrapper sources: referee/repair implementation snapshot. See [referee instructions](docs/REFEREE.md); do not run the historical production driver against a live database.
 - [Build and tests](docs/BUILD.md), [data download and verification](docs/DATABASE.md), [publication limitations](docs/LIMITATIONS.md).
 - Older evaluator sources and prior documentation are preserved separately; the current entry point is `proof-runtime/v9p/fftzi_v9.c`, not the older `c/interp/fftzi_v9.c`.
+- Releases `r1`–`r4` (windows 0–775093) and the final evolved driver/gate working copy: see [release provenance](docs/RELEASE_PROVENANCE.md) and [`proof-runtime-r2-r4/`](proof-runtime-r2-r4/). The per-window hex-key manifests are on branch [`proofs-manifests-2026-11-30`](https://github.com/NathanAMeeks/certified-zeta-evaluator/tree/proofs-manifests-2026-11-30). GitHub release tags `r2`–`r4` are aliases of the Nov 7 `cdd86f869b` commit and do not identify the evolved driver/gate code that produced them; the published tags are unchanged. `proof-runtime/` remains the `r1` snapshot.
 
 ## Committed database boundary
 
