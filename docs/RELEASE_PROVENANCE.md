@@ -60,7 +60,7 @@ Three further r4 windows (included in the 3,326) also have a `turing_end_unpinne
 
 ## Intermediate backups on disk
 
-`/workspace/rh_extend` does contain intermediate copies of the driver and gates, named by deployment rather than by release. They are **not** copied into this repository. They show that the driver and gates changed several times inside r2–r4, and that the final working copy is later than the run.
+`/workspace/rh_extend` does contain intermediate copies of the driver and gates, named by deployment rather than by release. Four of them, the r4-era backups `logs/pre_t109_stream/`, `logs/pre_t111_hybridA/`, `logs/pre_t111_B4/` and `logs/pre_t112_hybrid/`, now have their small Python and script text files committed under [`proof-runtime-r2-r4/snapshots/`](../proof-runtime-r2-r4/snapshots/), byte-for-byte, so external referees can check the SHA-256s below and read the as-run r4 code directly on GitHub. The other backups are **not** copied into this repository. Together they show that the driver and gates changed several times inside r2–r4, and that the final working copy is later than the run.
 
 | Backup (under `/workspace/rh_extend`) | What it precedes | `driver_t106.py` | `gates.py` | `indgates.py` |
 |---|---|---|---|---|
@@ -71,13 +71,78 @@ Three further r4 windows (included in the 3,326) also have a `turing_end_unpinne
 | `logs/pre_t107_fixres/` | t107_fixres (2026-11-18 00:00 MST, from 576194) | `2dc01e3637b2d6500e6d47f9f5943fd7d6833c972b4651e827419b282b4ad6ff` | `dcecedf41047bc8cbe5af17f4a8809451b37b108990194592ccc4e0ec71af7ff` | — |
 | `logs/pre_t108_logfit/` | t108_logfit (2026-11-18 15:20 MST, from 635994) | `9b332f2defef79e9a241f093d8a6bc504d58e9cabdf421ceaa2e025652d0b2f6` | `64caa4f2452bdc7b4b9d4c95829898f77026710847cd65362f4c29977a6d6ffd` | `380b64dd60127149413a40ee02ab7053f9951d4ccf79bfe189aa08330a37b51c` |
 | `logs/pre_pub_r3/` | driver_pub_r3 (2026-11-18 21:43 MST, from 697094, inside r4) | `9b332f2defef79e9a241f093d8a6bc504d58e9cabdf421ceaa2e025652d0b2f6` | — | — |
-| `logs/pre_t109_stream/` | t109_stream (2026-11-21 22:19 MST, from 736094) | `43957a56804c23611c352fde01d08af6c424deb299acd40322a732a9b33ffea1` | `6f5dd5b48238d05dac8aa09e0d221f15d0b13de8fa3aab743ca99b7e00185b61` | `380b64dd60127149413a40ee02ab7053f9951d4ccf79bfe189aa08330a37b51c` |
-| `logs/pre_t111_hybridA/` | t111_hybridA (2026-11-21 23:14 MST, from 749094) | `ef1b6ec9d5e1a382af02c93b662e900ea3c2d3ca20a881500424901c12641f31` | `a6650c8d78c756c974b82f605a20f57d1849272520613833396fd465aa17dbe0` | `380b64dd60127149413a40ee02ab7053f9951d4ccf79bfe189aa08330a37b51c` |
-| `logs/pre_t111_B4/` | t111_B4 (2026-11-22 02:53 MST, from 762094) | `d5255b9d7ced286caf1a577b38a363afffa7d9840625216bf70e4a74aab5263d` | `a6650c8d78c756c974b82f605a20f57d1849272520613833396fd465aa17dbe0` | `380b64dd60127149413a40ee02ab7053f9951d4ccf79bfe189aa08330a37b51c` |
-| `logs/pre_t112_hybrid/` | t112_hybrid (2026-11-29 01:42 MST, after the run stopped) | `4c61b2b2b35520d64d7d5e2083f1ec5aa7ffa6e71338702dd3fcbe684068e35a` | `6ca5e65ce10e113f3a03a277f7f8c6a10ff0ec3588ccc9f8abd36ca2bda27355` | `380b64dd60127149413a40ee02ab7053f9951d4ccf79bfe189aa08330a37b51c` |
+| `logs/pre_t109_stream/` → [`proof-runtime-r2-r4/snapshots/pre_t109_stream/`](../proof-runtime-r2-r4/snapshots/pre_t109_stream/) | t109_stream (2026-11-21 22:19 MST, from 736094) | `43957a56804c23611c352fde01d08af6c424deb299acd40322a732a9b33ffea1` | `6f5dd5b48238d05dac8aa09e0d221f15d0b13de8fa3aab743ca99b7e00185b61` | `380b64dd60127149413a40ee02ab7053f9951d4ccf79bfe189aa08330a37b51c` |
+| `logs/pre_t111_hybridA/` → [`proof-runtime-r2-r4/snapshots/pre_t111_hybridA/`](../proof-runtime-r2-r4/snapshots/pre_t111_hybridA/) | t111_hybridA (2026-11-21 23:14 MST, from 749094) | `ef1b6ec9d5e1a382af02c93b662e900ea3c2d3ca20a881500424901c12641f31` | `a6650c8d78c756c974b82f605a20f57d1849272520613833396fd465aa17dbe0` | `380b64dd60127149413a40ee02ab7053f9951d4ccf79bfe189aa08330a37b51c` |
+| `logs/pre_t111_B4/` → [`proof-runtime-r2-r4/snapshots/pre_t111_B4/`](../proof-runtime-r2-r4/snapshots/pre_t111_B4/) | t111_B4 (2026-11-22 02:53 MST, from 762094) | `d5255b9d7ced286caf1a577b38a363afffa7d9840625216bf70e4a74aab5263d` | `a6650c8d78c756c974b82f605a20f57d1849272520613833396fd465aa17dbe0` | `380b64dd60127149413a40ee02ab7053f9951d4ccf79bfe189aa08330a37b51c` |
+| `logs/pre_t112_hybrid/` → [`proof-runtime-r2-r4/snapshots/pre_t112_hybrid/`](../proof-runtime-r2-r4/snapshots/pre_t112_hybrid/) | t112_hybrid (2026-11-29 01:42 MST, after the run stopped) | `4c61b2b2b35520d64d7d5e2083f1ec5aa7ffa6e71338702dd3fcbe684068e35a` | `6ca5e65ce10e113f3a03a277f7f8c6a10ff0ec3588ccc9f8abd36ca2bda27355` | `380b64dd60127149413a40ee02ab7053f9951d4ccf79bfe189aa08330a37b51c` |
 | final working copy, committed in `proof-runtime-r2-r4/` | after t112 and t109_logcompact (2026-11-29) | `48f684d7a0035ba109365fbb0ba4a7f4b75c7aafa9d5f88d77ce53db46c73d60` | `59dbee89fb78b894d5fec004dc57881a6af06f17e74100bafe887a7151698f29` | `a284d5eba65b4e38ff08b515d75844c659610d79cd497000c7b182ca4068a1ad` |
 
 There are also older `*.preT98*`–`*.preT106*` siblings beside the live files; those are r1-era or earlier development backups. `proof-runtime/` matches `gates.py.preT106f`, `driver_t106.py.preT106d`/`.preT106e`, and `spotcheck/indgates.py.preT106d`/`.preT106f`.
+
+### Committed r4-era snapshot files
+
+The four directories under [`proof-runtime-r2-r4/snapshots/`](../proof-runtime-r2-r4/snapshots/) hold the small Python and script text files of those backups, with relative paths preserved (`spotcheck/`, `bench/`, `v9p/build.sh`). Every SHA-256 below was recomputed from the committed bytes and matches the source file under `/workspace/rh_extend/logs/`. Not copied: compiled binaries (`v9p/fftzi_v9`, `fftzi_v9z`, `fftzi_a`, `fftzi_rh`, `ahtrim`), `layout.env` configuration files, the `logs/` and `scratch/` subdirectories, and the C sources already committed elsewhere (`v9p/fftzi_v9.c` `87c2ce27…` in `proof-runtime/v9p/`; `v9p/fftzi_a.c` `b507490e…` and `v9p/fftzi_v9z.c` `00bf86fd…` in `proof-runtime-r2-r4/v9p/`). `pre_t112_hybrid/v9p/ahtrim.c` (`b01fd749…`) is included because it is small C source that was not already in the repository. `pre_t112_hybrid/` was taken 2026-11-29, after the run stopped at window 775093, and is the latest preserved as-run r4-era driver.
+
+| Committed path | SHA-256 |
+|---|---|
+| `proof-runtime-r2-r4/snapshots/pre_t109_stream/anticipate.py` | `18037ff5fed2c7efcf1ae2ea4e381efcbfadaa3fd183f947f0162f540cb9bc39` |
+| `proof-runtime-r2-r4/snapshots/pre_t109_stream/driver_t106.py` | `43957a56804c23611c352fde01d08af6c424deb299acd40322a732a9b33ffea1` |
+| `proof-runtime-r2-r4/snapshots/pre_t109_stream/gates.py` | `6f5dd5b48238d05dac8aa09e0d221f15d0b13de8fa3aab743ca99b7e00185b61` |
+| `proof-runtime-r2-r4/snapshots/pre_t109_stream/spotcheck/indgates.py` | `380b64dd60127149413a40ee02ab7053f9951d4ccf79bfe189aa08330a37b51c` |
+| `proof-runtime-r2-r4/snapshots/pre_t109_stream/spotcheck/plattgate.py` | `91c47023c335021b6cea4f999efc1e0fc06b05721ad9baa3ffe72c873b5891ae` |
+| `proof-runtime-r2-r4/snapshots/pre_t111_hybridA/anticipate.py` | `18037ff5fed2c7efcf1ae2ea4e381efcbfadaa3fd183f947f0162f540cb9bc39` |
+| `proof-runtime-r2-r4/snapshots/pre_t111_hybridA/driver_t106.py` | `ef1b6ec9d5e1a382af02c93b662e900ea3c2d3ca20a881500424901c12641f31` |
+| `proof-runtime-r2-r4/snapshots/pre_t111_hybridA/gates.py` | `a6650c8d78c756c974b82f605a20f57d1849272520613833396fd465aa17dbe0` |
+| `proof-runtime-r2-r4/snapshots/pre_t111_hybridA/spotcheck/indgates.py` | `380b64dd60127149413a40ee02ab7053f9951d4ccf79bfe189aa08330a37b51c` |
+| `proof-runtime-r2-r4/snapshots/pre_t111_hybridA/spotcheck/plattgate.py` | `91c47023c335021b6cea4f999efc1e0fc06b05721ad9baa3ffe72c873b5891ae` |
+| `proof-runtime-r2-r4/snapshots/pre_t111_B4/anticipate.py` | `18037ff5fed2c7efcf1ae2ea4e381efcbfadaa3fd183f947f0162f540cb9bc39` |
+| `proof-runtime-r2-r4/snapshots/pre_t111_B4/bench/make_csv.py` | `0f604a95b56bd5c4bafc4a9fa5f23716ffe214015595cd6cd7fd962a760df50d` |
+| `proof-runtime-r2-r4/snapshots/pre_t111_B4/driver_t106.py` | `d5255b9d7ced286caf1a577b38a363afffa7d9840625216bf70e4a74aab5263d` |
+| `proof-runtime-r2-r4/snapshots/pre_t111_B4/gates.py` | `a6650c8d78c756c974b82f605a20f57d1849272520613833396fd465aa17dbe0` |
+| `proof-runtime-r2-r4/snapshots/pre_t111_B4/spotcheck/ind_test.py` | `03cd4b0c93a12a9f11f5177a1cadc419310d764327f701e0c28eab07880a2b4b` |
+| `proof-runtime-r2-r4/snapshots/pre_t111_B4/spotcheck/indgates.py` | `380b64dd60127149413a40ee02ab7053f9951d4ccf79bfe189aa08330a37b51c` |
+| `proof-runtime-r2-r4/snapshots/pre_t111_B4/spotcheck/plattgate.py` | `91c47023c335021b6cea4f999efc1e0fc06b05721ad9baa3ffe72c873b5891ae` |
+| `proof-runtime-r2-r4/snapshots/pre_t111_B4/spotcheck/spot.py` | `ba1fd9d9edaacdaf7f0189f0aaa93273d7c570c44fac465bef4453cd43d9f3d9` |
+| `proof-runtime-r2-r4/snapshots/pre_t111_B4/status.sh` | `3e5a2cd7309cb5c470adbf50697eba28064a8d115d38ec1f131de0c2991b67c9` |
+| `proof-runtime-r2-r4/snapshots/pre_t112_hybrid/anticipate.py` | `18037ff5fed2c7efcf1ae2ea4e381efcbfadaa3fd183f947f0162f540cb9bc39` |
+| `proof-runtime-r2-r4/snapshots/pre_t112_hybrid/bench/make_csv.py` | `f0fe43db6f5ab6fec81b01793be38cca8b90ab0897556c87c831cef985e2ee8d` |
+| `proof-runtime-r2-r4/snapshots/pre_t112_hybrid/bench/tools_CONSUMERS.md` | `2036262a500e4f7f8b82b25003e87da35cafc94fcbf8643d0cb77ac5f1b88492` |
+| `proof-runtime-r2-r4/snapshots/pre_t112_hybrid/driver_t106.py` | `4c61b2b2b35520d64d7d5e2083f1ec5aa7ffa6e71338702dd3fcbe684068e35a` |
+| `proof-runtime-r2-r4/snapshots/pre_t112_hybrid/gates.py` | `6ca5e65ce10e113f3a03a277f7f8c6a10ff0ec3588ccc9f8abd36ca2bda27355` |
+| `proof-runtime-r2-r4/snapshots/pre_t112_hybrid/spotcheck/ind_test.py` | `44fa54016b45712464246e5e36569a3bd0c9497b68ae45cc8ced97cb38073a3a` |
+| `proof-runtime-r2-r4/snapshots/pre_t112_hybrid/spotcheck/indgates.py` | `380b64dd60127149413a40ee02ab7053f9951d4ccf79bfe189aa08330a37b51c` |
+| `proof-runtime-r2-r4/snapshots/pre_t112_hybrid/spotcheck/plattgate.py` | `91c47023c335021b6cea4f999efc1e0fc06b05721ad9baa3ffe72c873b5891ae` |
+| `proof-runtime-r2-r4/snapshots/pre_t112_hybrid/spotcheck/spot.py` | `d10dca6975102a382df5755a109e2fabef15b93d0c512cdd82267a193550c126` |
+| `proof-runtime-r2-r4/snapshots/pre_t112_hybrid/status.sh` | `05284b3676b9c28e0415702dc4421d87f50e9ae25ddfe4c3239317bcec175af2` |
+| `proof-runtime-r2-r4/snapshots/pre_t112_hybrid/v9p/ahtrim.c` | `b01fd749e521d835b90c18d96cf41808fcf6c713d64961f3386156ac89855839` |
+| `proof-runtime-r2-r4/snapshots/pre_t112_hybrid/v9p/build.sh` | `df9fd47d6e2dc0990d126a9a176a6bd943988971bc3bd0c7c98e5a89b9d16322` |
+
+### `fftzi_rh` (`fftzi_b.c`) structural lock
+
+`fftzi_rh` is the binary built from `fftzi_b.c`, the RH-assumed last-resort evaluator. The driver pins that binary by SHA-256 and reaches it only through one isolated function, `_rh_rescue()`. Line numbers below were read from the committed files.
+
+In [`proof-runtime-r2-r4/snapshots/pre_t112_hybrid/driver_t106.py`](../proof-runtime-r2-r4/snapshots/pre_t112_hybrid/driver_t106.py) (SHA-256 `4c61b2b2b35520d64d7d5e2083f1ec5aa7ffa6e71338702dd3fcbe684068e35a`, the as-run r4-era driver preserved after the run stopped):
+
+- Line 60: `V9RSHA = 'c37ea12637b76bd40a4ac13bf51ae995de659a37169ef0f4933a35b799d29681'`, the pinned SHA-256 of the `fftzi_rh` binary kept in `logs/pre_t112_hybrid/v9p/fftzi_rh` (binary not committed). `v9p/b4_src/BUILD.sh` records the same pin: `fftzi_rh (c37ea126) from fftzi_b.c`.
+- Lines 408–444: `def _rh_rescue(T, i, zd, env)`, the single isolated RH-assumed rescue. Its only call site is line 876, `rr = _rh_rescue(T, i, zd, env)`, marked as the last resort after every unconditional route has failed.
+- Line 412: the rescue returns `None` unless `RH_LAST` and `RHCONCAV` are `'1'` (both default to `'1'`) and the `fftzi_rh` binary matches `V9RSHA`.
+- Line 425: `if d1.get('status') != 'PROVEN_RHCONCAV' or p.returncode == 0: return None`.
+- Line 430: `gates.glog(H, gate='rh_concav', ...)`, the mandatory gate log written before any return of an RH-assumed result.
+- Line 434: the bracket-file tags `rh_concav_pair 1of2` and `rh_concav_pair 2of2`.
+- Lines 438–441: the result is hardcoded `status='PROVEN_RH'` (line 438) with the note `RH-ASSUMED:rh_concav` (line 441).
+- Lines 112–113: the bidirectional `ledger()` write guard. Line 112 refuses a plain `PROVEN` row that carries an RH marker; line 113 refuses a `PROVEN_RH` row that lacks the `RH-ASSUMED` tag.
+
+In the post-stop live copy [`proof-runtime-r2-r4/driver_t106.py`](../proof-runtime-r2-r4/driver_t106.py) (SHA-256 `48f684d7a0035ba109365fbb0ba4a7f4b75c7aafa9d5f88d77ce53db46c73d60`):
+
+- Line 64: `V9RSHA = 'eb3921262d4d9048022570ec073d9587db8de72b0581db7f9365655e4cd3f5c2'`, the pinned SHA-256 of the `fftzi_rh` binary now installed in the local working directory `/workspace/rh_extend/v9p/fftzi_rh` (binary not committed).
+- The same structure is present, shifted: `_rh_rescue()` is lines 712–748, with its only call site at line 1201; the `PROVEN_RHCONCAV` guard is line 729; the `rh_concav` gate log is line 734; the pair tags are line 738; `status='PROVEN_RH'` is line 742 and the `RH-ASSUMED:rh_concav` note is line 745; the bidirectional `ledger()` guard is lines 260–261.
+- Line 716: `RH_LAST` and `RHCONCAV` still default to `'1'` (`env.get('RH_LAST', '1')` and `env.get('RHCONCAV', '1')`).
+
+**Two different `fftzi_rh` builds.** The `fftzi_rh` binary currently on disk (`eb3921262d4d9048022570ec073d9587db8de72b0581db7f9365655e4cd3f5c2`, pinned at line 64 of the post-stop Nov 29 `proof-runtime-r2-r4/driver_t106.py`) is a post-r4 rebuild. It is **not** the `c37ea12637b76bd40a4ac13bf51ae995de659a37169ef0f4933a35b799d29681` build that was pinned during r4 (line 60 of `proof-runtime-r2-r4/snapshots/pre_t112_hybrid/driver_t106.py`, and still present as `logs/pre_t112_hybrid/v9p/fftzi_rh`). The live source `v9p/fftzi_b.c` (`a38c6e96…`) differs from the r4-era `v9p/b4_src/fftzi_b.c` (`775d1206…`) by the t112 changes, which were deployed 2026-11-29, after the run stopped at window 775093 on 2026-11-22. A referee diffing the two pins therefore sees two builds of the same last-resort binary, one from r4 and one rebuilt afterwards. Neither ever fired on a committed window: `logs/gates.jsonl` has no `rh_concav` row and `ledger.csv` has no `PROVEN_RH` row.
+
+**`RH_LAST` / `RHCONCAV` are not recorded at startup.** In both `driver_t106.py` copies, `RH_LAST` and `RHCONCAV` are only read inside `_rh_rescue()` (live line 716; `pre_t112_hybrid` line 412), apart from comments. The driver does **not** write `RH_LAST` or `RHCONCAV` into `gates.jsonl`, `t103.log`, or `checkpoint.json` at startup, and neither name occurs in the current `logs/gates.jsonl`, `logs/t103.log` or `checkpoint.json`. The checkpoint stores no environment values. So the logs do not show which value those switches had during a run; the defaults (`'1'`) are what the code uses when they are unset.
+
+`fftzi_rh` remains installed in the local working directory, and `RH_LAST` / `RHCONCAV` default to `'1'` there (line 716). The run is currently stopped at window 775093, so any future strictly unconditional resume must pass `RH_LAST=0`. This note makes no RH claim.
 
 Because these backups exist, the new folder keeps the name `proof-runtime-r2-r4/`, but it is the **final evolved working copy**, not a snapshot of the code as it ran for r2 or r3. No single file is labeled as the exact r2 or r3 release code. The C evaluator core `fftzi_v9.c` (`87c2ce27db4bb71b52074b3aebf0f69e0a56d785fb009abfd4a919fac8845bea`) remained unchanged.
 
