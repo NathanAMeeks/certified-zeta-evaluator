@@ -146,7 +146,24 @@ In the post-stop live copy [`proof-runtime-r2-r4/driver_t106.py`](../proof-runti
 
 Because these backups exist, the new folder keeps the name `proof-runtime-r2-r4/`, but it is the **final evolved working copy**, not a snapshot of the code as it ran for r2 or r3. No single file is labeled as the exact r2 or r3 release code. The C evaluator core `fftzi_v9.c` (`87c2ce27db4bb71b52074b3aebf0f69e0a56d785fb009abfd4a919fac8845bea`) remained unchanged.
 
+## Next-run driver: `proof-runtime-next/` (r5+)
+
+**Nathan A. Meeks & Grok — [NUM]/[LEM] candidate, unrefereed. No RH claim.**
+
+For any future resume (`r5` onward), use [`proof-runtime-next/driver_t106.py`](../proof-runtime-next/driver_t106.py), SHA-256 `71210908b02b19341022d6437f354caab4bbf75b0f7f4d6f4eb07a1d5ace3670`, byte-identical to the live `/workspace/rh_extend/driver_t106.py` after the t113_prov_harden change approved by Nathan on 2026-12-28. The previous live driver, SHA-256 `48f684d7a0035ba109365fbb0ba4a7f4b75c7aafa9d5f88d77ce53db46c73d60`, is unchanged in [`proof-runtime-r2-r4/`](../proof-runtime-r2-r4/) and in the local backup `/workspace/rh_extend/logs/pre_t113_prov_harden/driver_t106.py`. `proof-runtime/` (`r1`) and `proof-runtime-r2-r4/` (`r2`–`r4`) are historical records and are not modified by this change. The dependencies `gates.py`, `anticipate.py` and `spotcheck/indgates.py` are unchanged and are the copies in `proof-runtime-r2-r4/`. No run has been started with the new driver.
+
+| Change | Detail |
+|---|---|
+| `RH_LAST` default | `'1'` → `'0'` (line 764). `_rh_rescue()` runs only when `RH_LAST=1` is passed explicitly. `RHCONCAV` still defaults to `'1'` and the `fftzi_rh` pin is still required. The structural locks are unchanged when it is enabled. The statements above that `RH_LAST` / `RHCONCAV` default to `'1'` describe the historical `r2`–`r4` driver, which is unchanged. |
+| Startup provenance | Once per start in `main()` (line 1012), after the checkpoint load and segment resolution: one `<timestamp> PROVENANCE {json}` line appended to `logs/t103.log`, and the same JSON as one line in the new `logs/run_provenance.jsonl`. Records `ts`; resolved `RH_LAST`, `RHCONCAV`, `PAIRSEEK`, `ZDIPS_ATT1`, `GATE_FASTCP`; for `fftzi_v9`, `fftzi_v9z`, `fftzi_a`, `fftzi_rh` the on-disk `sha256` (`null` if missing), `pinned_sha256` and `matches_pin`; `window_width` (`B - A`); `start_idx`; `start_T`; `driver_sha256`; `git_commit` (`REPO_COMMIT`, else `git rev-parse HEAD`, else `null`). `fftzi_v9` has no runtime pin, so its reference pin is the published live hash `7c48db14…`. This closes the gap noted above that `RH_LAST` / `RHCONCAV` were not recorded at startup. |
+| Per-window binary | Every new `COMMITTED` entry in `logs/commit_t106.jsonl` (line 1293) keeps `commit`, `fin_new`, `t`, `m`, `cpu` in order and adds `binary` and `binary_sha256`. `binary` is `fftzi_rh` for a window committed by the RH-assumed last resort; otherwise the binary of the last driver-level window evaluation that wrote the window's bracket dump (`fftzi_a`, `fftzi_v9z` or `fftzi_v9` on a streamlined attempt 1; `fftzi_v9` for the t108 window, the full ladder and the MAXR=200 rung). Gate repairs (`pair_cert`, `close_pair`) probe with `fftzi_v9` and may splice brackets; `binary` names the window-evaluation binary, not those probes. The prefix checks hash raw bytes and read only `commit`, so old and new entries verify together. |
+
+**Why `ledger.csv` notes are left untouched.** `ledger()` (lines 308–310 of the new driver) and the commit OPEN-P check test the notes with plain substring checks (`m in str(row[-1])`) for the `_RH_MARK` and `_NC_MARK` markers. A `bin=` tag in notes could interact with those guards, so the binary is recorded only in `commit_t106.jsonl`, and `ledger()` is byte-identical to the previous driver.
+
+Smoke test in a scratch temp dir only (syntax check plus unit checks of the default, the provenance record, the commit-log fields and prefix checks, and untouched ledger notes): all checks passed; no live run was started. Details: [`proof-runtime-next/README.md`](../proof-runtime-next/README.md).
+
 ## SHA-256 comparison: r1 snapshot vs final working copy
+
 
 | File | r1 `proof-runtime/` | final `proof-runtime-r2-r4/` |
 |---|---|---|
