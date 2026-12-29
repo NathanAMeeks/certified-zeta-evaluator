@@ -13,7 +13,9 @@ Test: a violation means |F_dbl - mid(F_arb)| + rad(F_arb) > EPH for the real or 
 | 3000000010320 | 0.001 | 4096 | 690988 | 2.93e-7 | 2.52e-14 | 8.6e-8 | 0 | 4096 / 4096 |
 | 1e13 | 0.0001 | 2048 | 1261566 | 1.38e-6 | 5.60e-14 | 4.1e-8 | 0 | 2048 / 2048 |
 
-Result: zero violations over about 2.37M grid points (both components). Observed error is at most about 0.13% of the hand bound, so the bound is conservative by roughly 750x or more. This is an empirical consistency check, not a proof of the bounds.
+Result: zero violations over 2,627,584 grid points (the sum of the six P values), or 5,255,168 comparisons counting the real and imaginary parts separately. Observed error is at most about 0.13% of the hand bound, so the bound is conservative by roughly 750x or more. This is an empirical consistency check, not a proof of the bounds.
+
+Note on the third row's 1,048,575 certified double-precision signs: adding EPH widens the enclosure, so at one point the Z(t) ball contains zero and is marked uncertified (`sg[p]=0`). `fftzsp.c` skips uncertified points and brackets any sign change between the nearest certified points on either side. That point was still included in the error comparison, which covers all P points.
 
 Code-read findings:
 1. q = hf*X (line 88) is exact only because P (hence half = P/2) is a power of two. The 12u phase budget does not cover rounding here otherwise. All current callers use powers of two (argv P = 2^20, refinement PRw = 256*2^k), but nothing enforces it. Suggest: abort unless P is a power of two (and RPR likewise).

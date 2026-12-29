@@ -1,7 +1,9 @@
 # Publication limitations
 
+Scope: the current committed boundary is 775,094 windows (`0–775093`) across r1–r4; see the [committed database boundary in the README](../README.md#committed-database-boundary). The bullets below were written for the r1 preparation (2026-11-07). Each later release carries its own `LIMITATIONS.md` asset.
+
 - All own mathematical/numerical results are candidate/unrefereed. No RH claim. Internal Audit is not external peer review.
-- Existing checkpoint reports a halted, unclean run; the selected boundary is committed ledger coverage through idx165467, not a claim the run is currently healthy or resumed.
+- r1: Existing checkpoint reports a halted, unclean run; the selected boundary is committed ledger coverage through idx165467, not a claim the run is currently healthy or resumed.
 - The standalone v9p(h) estimate is not end-to-end production throughput. Exact supplied chart retained despite heterogeneous historical comparisons; README supplies material caveats.
 - No full seven-billion-zero mathematical re-certification was run during preparation. Full compressed checksums and ledger chain validation are artifact/metadata checks; bounded raw-hash/count samples and available regression tests are reported separately.
 - 98,218 early committed rows lack historical raw bracket hashes. No hashes have been invented as if recorded at proof time.

@@ -1,12 +1,14 @@
-# Complete committed database: assets and verification
+# Complete committed database: assets and verification (r1)
+
+Scope: this file describes the r1 bundle (windows `0–165467`, 165,468 windows). r2–r4 extend the database to 775,094 windows through `775093`; see the [committed database boundary in the README](../README.md#committed-database-boundary). Follow the reassembly instructions on each later release page ([r2](https://github.com/NathanAMeeks/certified-zeta-evaluator/releases/tag/candidate-db-w165468-437451-20261116), [r3](https://github.com/NathanAMeeks/certified-zeta-evaluator/releases/tag/candidate-db-w437452-695793-20261118), [r4](https://github.com/NathanAMeeks/certified-zeta-evaluator/releases/tag/candidate-db-w695794-775093-20261130)), since r4 uses `proof-data.tar.part*` assets of up to 2000 MiB each.
 
 Candidate/unrefereed numerical proof record, Nathan A. Meeks & Grok. Not RH. The committed extent is in `data/BOUNDARY.json`; window165468 and failed attempt rows are excluded.
 
 ## Asset layout / free-storage plan
 
-Source/docs/chart and the compressed-file manifest belong in ordinary git. The ~20 GB bulk database is prepared as **one-GiB `proof-data.tar.partNNN` release assets** plus `SHA256SUMS`. No Git LFS and no paid storage. GitHub's release documentation (checked 2026-11-07 MST) allows 1000 assets, each <2 GiB, without a total release-size/download-bandwidth quota: https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases . Actual asset publication is separate from preparation; no download URL or tag is asserted here before it exists.
+Source/docs/chart and the compressed-file manifest belong in ordinary git. The ~20 GB bulk database is prepared as **one-GiB `proof-data.tar.partNNN` release assets** plus `SHA256SUMS`. No Git LFS and no paid storage. GitHub's release documentation (checked 2026-11-07 MST) allows 1000 assets, each <2 GiB, without a total release-size/download-bandwidth quota: https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases . The r1 bundle is published in the [r1 release](https://github.com/NathanAMeeks/certified-zeta-evaluator/releases/tag/candidate-db-w165467-20261107).
 
-After a release is actually approved and published, obtain every `proof-data.tar.part*` and `SHA256SUMS` from that same release (not GitHub's automatic source-only ZIP). Verify before extracting:
+Obtain every `proof-data.tar.part*` and `SHA256SUMS` from that same release (not GitHub's automatic source-only ZIP). Verify before extracting:
 
 ```sh
 sha256sum -c SHA256SUMS

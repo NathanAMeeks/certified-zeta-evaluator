@@ -79,7 +79,7 @@ Main sums in double precision with rigorous (hand-derived) error bounds, lower A
 FFT-batched Riemann–Siegel evaluation is the Odlyzko–Schönhage method (1988). Gourdon (2004) and Platt (with Trudgian, 2021, fully interval-certified) used versions of it for record verifications. **This repository is an independent certified implementation, not a new method of proof.** Its contributions are a fresh reproducible implementation, the close-pair finder, and the measured timings.
 
 ## Open items / known limits
-- **Referee needed:** the Higham FFT bound application and the hand-derived double-precision error bounds coded in `c/speed/fftzsp.c`. An empirical Arb-vs-double check found 0 violations over about 2.37M grid points, with observed error at most about 0.13% of the bound (`docs/DP_CHECK.md`); that is a consistency check, not a proof.
+- **Referee needed:** the Higham FFT bound application and the hand-derived double-precision error bounds coded in `c/speed/fftzsp.c`. An empirical Arb-vs-double check found 0 violations over 2,627,584 grid points (corrected from about 2.37M; see docs/DP_CHECK.md), with observed error at most about 0.13% of the bound (`docs/DP_CHECK.md`); that is a consistency check, not a proof.
 - **Gabcke (1979) constant:** second sources confirmed (Kuznetsov arXiv:2312.03261; Gourdon–Sebah 2003; Platt–Trudgian arXiv:1507.01261; Arias de Reyna 2011); a citation check, not a re-proof. Form corrected to 0.127 t^{-3/4} on 2026-10-18 in every evaluator, including v7/v8 (`docs/GABCKE_SOURCES.md`, `docs/GABCKE_CHECK.md`).
 - **Trudgian (2011) S(t) integral:** constants 2.067 + 0.059 log t₂ cross-checked against Math. Comp. 80 Thm 2.2 on 2026-10-18 (`docs/TRUDGIAN_SOURCES.md`).
 - **No independent reimplementation** has checked these results.

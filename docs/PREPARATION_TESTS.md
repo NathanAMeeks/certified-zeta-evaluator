@@ -1,4 +1,4 @@
-# Preparation tests (2026-11-07 MST)
+# Preparation tests (r1, 2026-11-07 MST)
 
 Nathan A. Meeks & Grok. Candidate/unrefereed; no RH claim.
 
