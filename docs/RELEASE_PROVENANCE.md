@@ -42,6 +42,8 @@ Adjacent releases overlap by 40 in t, which is why each release's starting heigh
 
 An independently gated window is a distinct `idx` with at least one `fixes_ledger.csv` row whose `gate` starts with `independent:`. Nine non-window rows in `fixes_ledger.csv` (scratch tests and deployment notes, `idx` values such as `t92`) are excluded. In-path `c0_cut` and `nstep` rows stay inside `v9p` and are not independent gates.
 
+**`openp_arb_rereferee` retroactive audit outcome:** **2,468 / 2,468 (100%)** came back `RESOLVED (unconditional)` on pure Arb (`[Arb G-Turing+G-RS]`) — **780** in `r1`, **1,688** in `r2`, **0** unresolved, **0** failures. None had to be re-proved; the pre-pass backup `fixes_ledger.csv.pre_arb_rereferee` is preserved locally.
+
 ## r4 trigger breakdown: 4,108 independently gated windows vs 3,328 `close_pair_chunked` rows
 
 In r4, `close_pair_chunked` has 3,328 rows on 3,328 windows, and 4,108 windows have an `independent:` row. The two sets are not nested:
@@ -161,6 +163,19 @@ For any future resume (`r5` onward), use [`proof-runtime-next/driver_t106.py`](.
 **Why `ledger.csv` notes are left untouched.** `ledger()` (lines 308–310 of the new driver) and the commit OPEN-P check test the notes with plain substring checks (`m in str(row[-1])`) for the `_RH_MARK` and `_NC_MARK` markers. A `bin=` tag in notes could interact with those guards, so the binary is recorded only in `commit_t106.jsonl`, and `ledger()` is byte-identical to the previous driver.
 
 Smoke test in a scratch temp dir only (syntax check plus unit checks of the default, the provenance record, the commit-log fields and prefix checks, and untouched ledger notes): all checks passed; no live run was started. Details: [`proof-runtime-next/README.md`](../proof-runtime-next/README.md).
+
+### Pre-registered scout calibration and `r5+` forward-look tables (`[HEUR]`)
+
+Committed *before* `r5` starts under `proof-runtime-next/`:
+
+| File | Rows | SHA-256 |
+|---|---|---|
+| [`proof-runtime-next/SCOUT_PREPATCH_TABLE.md`](../proof-runtime-next/SCOUT_PREPATCH_TABLE.md) | summary + full `r5+` table | `3480e3e36d5e534506832b8fb7c2c0de377604cd8d732a30cb472e3a7fd51d7c` |
+| [`proof-runtime-next/scout_nov1_calibration.tsv`](../proof-runtime-next/scout_nov1_calibration.tsv) | 57 flagged rows | `75a29bf4ef36fd8a18bb662ee241a7e1efcae15fb78667db67df9e9e61914af7` |
+| [`proof-runtime-next/scout_r5_flagged.tsv`](../proof-runtime-next/scout_r5_flagged.tsv) | 15 flagged rows (`w775094`–`w775393`) | `8af2f5c8fa264ff966fc63f0715bd3ab139382dbfadbc29af30528c88c1e98d8` |
+
+- **Honest Nov 1 scout calibration (vs. `r1`):** `9/57` (`15.79%` precision, `3.43×` lift over the `4.61%` full-`r1` base rate, `18.37%` recall) on dominant overlap (160-unit grid offset); `10/57` (`17.54%`) on any overlap.
+- **Pre-registered `r5+` `[HEUR]` forward-look table:** exact contiguous `w775094`–`w775393` (300 windows, 0 grid offset), flagging `15/300` (`5.00%`) as `UNPROVEN_budget` (max deficit `2`), committed prior to any `r5` run.
 
 ## SHA-256 comparison: r1 snapshot vs final working copy
 
