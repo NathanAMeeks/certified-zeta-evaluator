@@ -22,6 +22,26 @@ The complete compressed bracket files, normalized committed ledger, checkpoint a
 
 **Trust base vs. per-window re-attestation:** For the committed 165,468-window ledger (`0..165467`) as a whole, Lemma BL and the hand-derived double-precision bounds sit in the trust base for the **157,846 windows (95.39%)** proved by `v9p` alone. The remaining **7,622 windows (4.61%)** failed `v9p`'s first-pass certification (7,619 via `close_pair_chunked` repair on the hardest close-pair cases, plus 3 boundary/`gate_ladder` escalations) and required sign-off from an independent gate (`8,618` rows in `fixes_ledger.csv` across `independent:G-Turing+G-RS` [6,954 unique windows], `independent:Arb-G-Turing+G-RS` [752], `independent:G-Platt` [749], and 2 combined rows, including `openp_arb_rereferee` re-checks; in-path `c0_cut` [6,479] and `nstep` [184] fixes stay inside `v9p`). The pure-Arb fallback in `proof-runtime/spotcheck/indgates.py` (and `proof-runtime/platt_wrap.c` via FLINT's Platt evaluator, which avoids Riemann–Siegel and Gabcke) removes Lemma BL and the double-precision tier from the trust base one window at a time, at a cost of roughly hours per window on pure Arb—so rerunning all 165,468 windows is not claimed. That makes a referee's trade explicit: re-prove Lemma BL and the double-precision bounds once, or spot-check N windows in pure Arb. To sample by proof path, join `committed_ledger.csv` with `fixes_ledger.csv` on `idx` (`gate` starting with `independent:` marks the 7,622 independently gated windows; all other 157,846 committed indices were proved by `v9p` alone). Window width note: `idx 0..35` (36 windows) have width `30,960` (0 independently gated); all remaining 165,432 committed windows (`idx 36..165467`) have uniform width `10,320` (7,622 independently gated, 4.61%), so the gated rate is not a mid-run window-size artifact.
 
+## External theorems, lemmas, and trust-base dependencies
+
+Every window proof in this repository is conditional on the following four layers (candidate, unrefereed; nothing here proves RH):
+
+1. **Classical analytic and topological theorems:**
+   - **Functional equation and Hardy's `Z(t)`:** `Z(t) = exp(i * theta(t)) * zeta(1/2 + i*t)` is real and analytic on `R` with the same zeros (and multiplicities) as `zeta(1/2 + i*t)`.
+   - **Intermediate Value Theorem:** each certified sign change `Z(x) * Z(y) < 0` guarantees an odd-order zero on the critical line; `S` pairwise-disjoint sign-change intervals give the lower bound `S <= N(b) - N(a)`.
+   - **Riemann–von Mangoldt formula and Argument Principle:** `N(t) = theta(t)/pi + 1 + S(t)` counts all critical-strip zeros with multiplicity; off-line zeros come in conjugate/symmetric pairs, so matching `S = N^+ - N^-` forces every zero in `(a, b]` to be simple and on the critical line.
+2. **Published explicit bounds and prior record (cited, not re-proved here):**
+   - **Gabcke (1979), Satz 4.2.3 / Formula 8:** Riemann–Siegel remainder `|R_0(t)| <= 0.127 * t^(-3/4)` for `t >= 200` ([`docs/GABCKE_CHECK.md`](docs/GABCKE_CHECK.md); bypassed on `G-Platt`).
+   - **Turing's method + Trudgian (2011), *Math. Comp.* 80, Thm 2.2:** `|integral_{t1}^{t2} S(t) dt| <= 2.067 + 0.059 * log(t_2)` for `t_2 > t_1 > 168*pi` ([`docs/TRUDGIAN_SOURCES.md`](docs/TRUDGIAN_SOURCES.md)), used to bracket `N(a)` and `N(b)`.
+   - **Higham (2002), Thm 24.2:** radix-2 IEEE-754 double-precision FFT forward-error enclosure.
+   - **Platt–Trudgian (2021), *Bull. LMS* 53 (arXiv:2004.09765):** verified base range `[0, 3e12]` extended by our contiguous `N`-chain.
+3. **Own hand-derived lemmas (candidate, unrefereed — awaiting human referee):**
+   - **Lemma BL ([`docs/SPEED2.md`](docs/SPEED2.md) §2):** Gaussian-windowed sinc interpolation of the finite Riemann–Siegel main sum via Poisson summation and an `erfc` aliasing bound.
+   - **Double-precision rounding and phase bounds ([`docs/SPEED.md`](docs/SPEED.md), [`proof-runtime/WHITEPAPER.md`](proof-runtime/WHITEPAPER.md)):** hand-derived IEEE-754 double error radii (`EPH`, `eps_t`, `rsbatch` Cody–Waite/Horner bounds); bypassed on pure-Arb [`proof-runtime/spotcheck/indgates.py`](proof-runtime/spotcheck/indgates.py) and `G-Platt`.
+   - **Gate and splice soundness lemmas ([`proof-runtime/WHITEPAPER.md`](proof-runtime/WHITEPAPER.md) §G):** Lemma CP, Theorem G3 (chunked splice), Lemma G1 + G2-cut (C0 removable-singularity Dedekind-cut sinc enclosure), and Lemma G2 (`N`-step split).
+4. **Software and hardware trust base:**
+   - **FLINT 3 / Arb** (ball arithmetic, `acb_lgamma`, `arb_sin_cos`, `acb_zeta`, and FLINT's Platt evaluator in `proof-runtime/platt_wrap.c`), **GMP/MPFR**, IEEE-754 double round-to-nearest (`-ffp-contract=off`, no `-ffast-math`), and compiler/CPU hardware.
+
 ## Supplied benchmark chart (unchanged original)
 
 ![Clock-normalized per-core comparison](docs/rh_percore_6way.png)
